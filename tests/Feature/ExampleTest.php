@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
+    use RefreshDatabase;
+
     /**
      * A basic test example.
      */
@@ -17,5 +20,22 @@ class ExampleTest extends TestCase
         $response = $this->get('/');
 
         $response->assertOk();
+    }
+
+    public function test_authenticated_user_can_log_out(): void
+    {
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->post(route('logout'));
+
+        $response->assertRedirect('/');
+        $this->assertGuest();
+    }
+
+    public function test_guest_is_redirected_to_named_login_route(): void
+    {
+        $response = $this->post(route('logout'));
+
+        $response->assertRedirect(route('login'));
     }
 }
