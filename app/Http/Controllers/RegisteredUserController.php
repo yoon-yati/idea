@@ -28,7 +28,9 @@ class RegisteredUserController extends Controller
             'password' => $request->password,
         ]);
 
-        Auth::login($user);
+        if (false) {
+            Auth::login($user);
+        }
 
         return redirect('/')->with('success', 'Registration complete!');
     }

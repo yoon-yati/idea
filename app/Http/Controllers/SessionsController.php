@@ -28,7 +28,8 @@ class SessionsController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended('/')->with('success', 'You are now loged in.');
+        // return redirect()->intended('/')->with('success', 'You are now loged in.');
+        return redirect()->intended('/ideas');
     }
 
     public function destroy()
